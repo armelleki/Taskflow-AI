@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow AI - Gestion de Tâches</title>
+    
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome CDN pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS personnalisé -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-dark navbar-custom shadow-lg">
+        <div class="container-fluid px-4">
+            <span class="navbar-brand mb-0 h1 fs-3 d-flex align-items-center gap-2">
+                <i class="fas fa-tasks text-gold"></i> 
+                <span>TaskFlow AI</span>
+            </span>
+            <p class="text-muted mb-0 fs-6">
+                <i class="fas fa-bolt"></i> Gérez vos tâches intelligemment
+            </p>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <main class="container-fluid min-vh-100 py-5" style="background: var(--bg-dark);">
+        <div class="row justify-content-center">
+            <!-- COLONNE CENTRALE -->
+            <div class="col-lg-8 col-md-10 col-sm-12 px-3">
+                
+                <!-- CARD PRINCIPALE -->
+                <div class="card card-custom shadow-lg mb-5">
+                    <div class="card-header header-custom">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="fas fa-list-check text-gold fs-4"></i>
+                            <h2 class="mb-0">Gestion des Tâches</h2>
+                        </div>
+                        <small class="text-tertiary">
+                            <i class="fas fa-circle text-success"></i> Actif
+                        </small>
+                    </div>
+                    <div class="card-body">
+                        
+                        <!-- SECTION DASHBOARD -->
+                        <div class="mb-5 pb-4" id="dashboard">
+                            <h5 class="text-gold mb-4 fw-bold">
+                                <i class="fas fa-chart-line"></i> Tableau de bord
+                            </h5>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <div class="stat-card">
+                                        <div class="stat-number" id="totalTasks">0</div>
+                                        <div class="stat-label">Tâches totales</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="stat-card">
+                                        <div class="stat-number" id="completedTasks">0</div>
+                                        <div class="stat-label">Complétées</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="stat-card">
+                                        <div class="stat-number" id="activeTasks">0</div>
+                                        <div class="stat-label">En cours</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- LIGNE SÉPARATRICE -->
+                        <hr class="border-secondary my-5 opacity-25">
+
+                        <!-- BARRE DE RECHERCHE -->
+                        <div class="mb-5">
+                            <div class="search-box">
+                                <input 
+                                    type="text" 
+                                    id="searchInput" 
+                                    class="search-input" 
+                                    placeholder="Rechercher une tâche..."
+                                >
+                                <i class="fas fa-search search-icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- LIGNE SÉPARATRICE -->
+                        <hr class="border-secondary my-5 opacity-25">
+
+                        <!-- FORMULAIRE AJOUT TÂCHE -->
+                        <form id="taskForm" class="mb-5">
+                            <div class="mb-4">
+                                <h5 class="text-gold mb-3 fw-bold">
+                                    <i class="fas fa-plus-circle"></i> Ajouter une nouvelle tâche
+                                </h5>
+                            </div>
+                            <div class="row g-3">
+                                <!-- Input texte -->
+                                <div class="col-lg-4 col-md-12">
+                                    <div class="form-floating">
+                                        <input 
+                                            type="text" 
+                                            id="taskInput" 
+                                            class="form-control form-control-custom" 
+                                            placeholder="Entrez votre tâche..."
+                                            required
+                                        >
+                                        <label for="taskInput"><i class="fas fa-keyboard"></i> Tâche</label>
+                                    </div>
+                                </div>
+
+                                <!-- Select priorité -->
+                                <div class="col-lg-2 col-md-6">
+                                    <div class="form-floating">
+                                        <select id="prioritySelect" class="form-select form-select-custom">
+                                            <option value="Faible">Faible</option>
+                                            <option value="Normal" selected>Normal</option>
+                                            <option value="Urgent">Urgent</option>
+                                        </select>
+                                        <label for="prioritySelect"><i class="fas fa-flag"></i> Priorité</label>
+                                    </div>
+                                </div>
+
+                                <!-- Select catégorie -->
+                                <div class="col-lg-2 col-md-6">
+                                    <div class="form-floating">
+                                        <select id="categorySelect" class="form-select form-select-custom">
+                                            <option value="work">Travail</option>
+                                            <option value="personal" selected>Personnel</option>
+                                            <option value="studies">Études</option>
+                                        </select>
+                                        <label for="categorySelect"><i class="fas fa-tag"></i> Catégorie</label>
+                                    </div>
+                                </div>
+
+                                <!-- Input date -->
+                                <div class="col-lg-2 col-md-6">
+                                    <div class="form-floating">
+                                        <input 
+                                            type="date" 
+                                            id="taskDate" 
+                                            class="form-control form-control-custom"
+                                        >
+                                        <label for="taskDate"><i class="fas fa-calendar"></i> Date</label>
+                                    </div>
+                                </div>
+
+                                <!-- Bouton ajouter -->
+                                <div class="col-lg-2 col-md-12">
+                                    <button type="submit" class="btn btn-gold w-100 h-100">
+                                        <i class="fas fa-plus"></i> Ajouter
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- LIGNE SÉPARATRICE -->
+                        <hr class="border-secondary my-5 opacity-25">
+
+                        <!-- SECTION FILTRES -->
+                        <div class="mb-5">
+                            <h5 class="text-gold mb-4 fw-bold">
+                                <i class="fas fa-filter"></i> Filtre par statut
+                            </h5>
+                            <div class="btn-group w-100 mb-4" role="group">
+                                <input type="radio" class="btn-check" name="filter" id="filterAll" value="tous" checked>
+                                <label class="btn btn-outline-gold" for="filterAll">
+                                    <i class="fas fa-list"></i> Toutes
+                                </label>
+
+                                <input type="radio" class="btn-check" name="filter" id="filterActive" value="enCours">
+                                <label class="btn btn-outline-gold" for="filterActive">
+                                    <i class="fas fa-circle-notch"></i> En cours
+                                </label>
+
+                                <input type="radio" class="btn-check" name="filter" id="filterCompleted" value="terminees">
+                                <label class="btn btn-outline-gold" for="filterCompleted">
+                                    <i class="fas fa-check-circle"></i> Terminées
+                                </label>
+                            </div>
+
+                            <h5 class="text-gold mb-4 fw-bold">
+                                <i class="fas fa-tag"></i> Filtre par catégorie
+                            </h5>
+                            <div class="btn-group w-100" role="group">
+                                <input type="radio" class="btn-check" name="categoryFilter" id="categoryFilterAll" value="tous" checked>
+                                <label class="btn btn-outline-gold" for="categoryFilterAll">
+                                    Toutes
+                                </label>
+
+                                <input type="radio" class="btn-check" name="categoryFilter" id="categoryFilterWork" value="work">
+                                <label class="btn btn-outline-gold" for="categoryFilterWork">
+                                    <i class="fas fa-briefcase"></i> Travail
+                                </label>
+
+                                <input type="radio" class="btn-check" name="categoryFilter" id="categoryFilterPersonal" value="personal">
+                                <label class="btn btn-outline-gold" for="categoryFilterPersonal">
+                                    <i class="fas fa-heart"></i> Personnel
+                                </label>
+
+                                <input type="radio" class="btn-check" name="categoryFilter" id="categoryFilterStudies" value="studies">
+                                <label class="btn btn-outline-gold" for="categoryFilterStudies">
+                                    <i class="fas fa-graduation-cap"></i> Études
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- BARRE DE PROGRESSION -->
+                        <div class="mb-5 p-4 rounded-lg" style="background: var(--bg-hover);">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="text-gold mb-0 fw-bold">
+                                    <i class="fas fa-chart-pie"></i> Progression globale
+                                </h5>
+                                <span id="progressText" class="text-muted fs-6 fw-bold">
+                                    <i class="fas fa-hourglass-half"></i> 0/0
+                                </span>
+                            </div>
+                            <div class="progress progress-custom" style="height: 10px;">
+                                <div id="progressBar" class="progress-bar progress-bar-gold" style="width: 0%"></div>
+                            </div>
+                            <small class="text-tertiary d-block mt-2">
+                                <i class="fas fa-info-circle"></i> Complétez vos tâches pour améliorer votre progression
+                            </small>
+                        </div>
+
+                        <!-- LIGNE SÉPARATRICE -->
+                        <hr class="border-secondary my-5 opacity-25">
+
+                        <!-- LISTE DES TÂCHES -->
+                        <div>
+                            <div class="d-flex align-items-center gap-2 mb-4">
+                                <h5 class="text-gold mb-0 fw-bold">
+                                    <i class="fas fa-tasks"></i> 
+                                </h5>
+                                <span id="tasksCount" class="badge bg-gold text-dark fs-6 fw-bold">0</span>
+                                <span class="text-tertiary">tâche(s)</span>
+                            </div>
+                            <div id="tasksList" class="task-list">
+                                <!-- Les tâches s'affichent ici via JavaScript -->
+                            </div>
+                            
+                            <!-- Message liste vide -->
+                            <div id="emptyMessage" class="text-center py-5 px-4">
+                                <div class="mb-3">
+                                    <i class="fas fa-inbox text-muted" style="font-size: 4rem; opacity: 0.2;"></i>
+                                </div>
+                                <h6 class="text-muted mb-2">Aucune tâche pour le moment</h6>
+                                <p class="text-tertiary mb-0">
+                                    <small>Créez votre première tâche pour commencer à organiser votre journée</small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FOOTER -->
+                <div class="text-center py-5 mt-5 border-top border-secondary border-opacity-25">
+                    <p class="mb-0 text-tertiary fw-normal">
+                        <small>
+                            <i class="fas fa-code text-gold me-1"></i>
+                            <strong>TaskFlow AI</strong> - Gestion intelligente de tâches | 
+                            <span id="currentYear"></span>
+                        </small>
+                    </p>
+                    <small class="text-tertiary d-block mt-2">
+                        <i class="fas fa-heart text-danger"></i> Créé avec passion pour maximiser votre productivité
+                    </small>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Script personnalisé -->
+    <script src="script.js"></script>
+</body>
+</html>
